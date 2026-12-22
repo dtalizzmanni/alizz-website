@@ -622,6 +622,216 @@ option{background:#100d21}
 }
 @media(prefers-reduced-motion:reduce){.chap.pre{opacity:1;transform:none}}
 #orbit.idle :is(.ring,.strip,.scr:after){animation-play-state:paused}
+/* ---------- live, detailed examples (ready solutions + apps) ---------- */
+@keyframes exRoll{0%,7%{transform:translateY(0)}93%,100%{transform:translateY(calc(-100% + 100cqh))}}
+.bz:has(.bz-ex) .bz-e{display:none}
+.bz-ex{--ink:#1e1b2c;--mut:#7b7489;--paper:#fbf8f4;--soft:#f0ebe4;--line:#e7e1d8;position:relative;height:262px;margin:-8px -8px 20px;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c) 32%,transparent),transparent 70%),#0b0a16;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
+  display:grid;place-items:start center;font:500 8px/1.45 var(--ar);color:var(--ink);direction:rtl;transition:box-shadow .4s,border-color .4s}
+@media(hover:hover){.bz:hover .bz-ex,.ap:hover .bz-ex{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 34px -6px var(--c)}}
+.bz-ex .lbl{position:absolute;top:8px;left:9px;z-index:5;font:500 9.5px var(--ar);color:#fff;background:#00000075;border:1px solid #ffffff2a;border-radius:99px;padding:1px 8px}
+.bz-ex :is(b,i,s,u,em,small,strong){font-style:normal;text-decoration:none;font-weight:inherit;font-size:inherit;color:inherit;margin:0}
+.bz-ex .bz-ex-hide{display:none}
+/* frames */
+.x-mp{width:150px;height:300px;margin-top:24px;border-radius:22px;padding:5px;background:#05040b;box-shadow:0 0 0 1px #ffffff26,0 20px 34px -12px #000,0 0 34px -8px var(--c)}
+.x-mp>.x-sc{height:100%;border-radius:17px;background:var(--paper);overflow:hidden;position:relative;container-type:size}
+.x-mp>.x-sc:before{content:"";position:absolute;z-index:4;top:5px;left:50%;width:34px;height:7px;margin-left:-17px;border-radius:9px;background:#05040b}
+.x-mb{width:90%;height:226px;margin-top:26px;border-radius:10px;background:var(--paper);overflow:hidden;box-shadow:0 0 0 1px #ffffff26,0 20px 34px -12px #000,0 0 34px -10px var(--c);display:flex;flex-direction:column}
+.x-mb>.x-ubar{flex:none;display:flex;gap:3px;align-items:center;height:15px;padding:0 7px;background:#e9e4dc;direction:ltr}
+.x-mb>.x-ubar i{width:5px;height:5px;border-radius:50%;background:#cfc8bd}.x-mb>.x-ubar i:first-child{background:var(--c)}
+.x-mb>.x-ubar span{flex:1;margin-left:8px;height:8px;border-radius:4px;background:#fff;font:400 6px/8px var(--lat);color:#9a93a3;padding-left:5px}
+.x-mb>.x-sc{flex:1;position:relative;overflow:hidden;container-type:size}
+.x-roll{animation:exRoll var(--d,16s) cubic-bezier(.65,0,.35,1) infinite alternate;padding:16px 7px 10px}
+.x-mb .x-roll{padding:7px 9px 10px}
+/* shared bits */
+.x-nv{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:9.5px;margin-bottom:6px}
+.x-nv .x-lg{display:flex;align-items:center;gap:4px}.x-nv .x-lg:before{content:"";width:13px;height:13px;border-radius:4px;background:var(--c)}
+.x-nv .x-mn{width:12px;height:2px;border-radius:2px;background:var(--ink);opacity:.35;box-shadow:0 -4px 0 #1e1b2c59,0 4px 0 #1e1b2c59}
+.x-srch{height:15px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut);padding:0 7px;line-height:15px;margin-bottom:6px;font-size:7px}
+.x-ban{border-radius:9px;padding:8px;color:#fff;margin-bottom:7px;background:linear-gradient(130deg,var(--b1,#3b2414),var(--b2,var(--c)));position:relative;overflow:hidden}
+.x-ban b{display:block;font-size:9.5px;font-weight:700}.x-ban small{font-size:7px;opacity:.9}
+.x-ban:after{content:"";position:absolute;left:-10px;bottom:-14px;width:54px;height:54px;border-radius:50%;background:#ffffff26}
+.x-chp{display:flex;gap:3px;margin-bottom:6px;flex-wrap:wrap}.x-chp i{font-size:7px;padding:1px 7px;border-radius:99px;background:var(--soft)}.x-chp i.x-on{background:var(--ink);color:#fff}
+.x-h{font-weight:700;font-size:9px;margin:7px 0 4px;display:flex;justify-content:space-between}.x-h small{color:var(--mut);font-weight:400;font-size:7px}
+.x-it{display:flex;gap:6px;align-items:center;padding:5px;border-radius:9px;background:#fff;margin-bottom:4px;box-shadow:0 1px 0 #0000000f}
+.x-it .x-tx{flex:1;min-width:0}.x-it .x-tx b{display:block;font-weight:700;font-size:8px}.x-it .x-tx small{display:block;color:var(--mut);font-size:6.5px;line-height:1.35}
+.x-it .x-pr{font:700 8.5px var(--lat);color:color-mix(in srgb,var(--c) 70%,#000)}
+.x-ph{flex:none;width:24px;height:24px;border-radius:8px;background:radial-gradient(circle at 50% 45%,var(--p1,#fff) 0 30%,var(--p2,#c9925c) 31% 52%,var(--p3,#efe2d0) 53%)}
+.x-tg{display:inline-block;font-size:6px;padding:0 4px;border-radius:4px;background:color-mix(in srgb,var(--c) 22%,#fff);color:#6a3a0d;margin-inline-start:3px;vertical-align:1px}
+.x-kcal{color:#2f8a5b!important}
+.x-wa{display:block;text-align:center;border-radius:99px;background:#25d366;color:#fff;font-weight:700;font-size:8px;padding:5px 0;margin-top:6px}
+.x-stars{color:#f3a712;letter-spacing:-1px}
+.x-toast{position:absolute;z-index:6;inset:auto 8px 9px;border-radius:9px;background:#e7fbe9;color:#11692c;font-size:7px;padding:5px 7px;font-weight:600;box-shadow:0 6px 14px #0003;opacity:0;animation:exToast var(--d,16s) ease-in-out infinite}
+@keyframes exToast{0%,80%{opacity:0;transform:translateY(8px)}84%,96%{opacity:1;transform:none}100%{opacity:0}}
+.x-qr{background:#fff;background-image:conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0);background-size:6px 6px;background-clip:content-box}
+/* 1 menu */
+.ex-menu .x-qrb{position:absolute;z-index:5;bottom:16px;left:10px;width:46px;padding:5px;border-radius:9px;background:#fff;text-align:center;font-size:6px;font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 60%,transparent);animation:exPulse 2.4s ease-in-out infinite}
+.ex-menu .x-qrb i{display:block;height:34px;padding:2px}
+@keyframes exPulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 0%,transparent)}}
+/* 2 booking */
+.ex-book .x-rat{font-size:7px;color:var(--mut);margin:-4px 0 6px}
+.ex-book .x-svc .x-it{padding:4px 5px}
+.ex-book .x-svc .x-it.x-on{box-shadow:inset 0 0 0 1.5px var(--c)}
+.ex-book .x-days{display:flex;gap:3px;margin-bottom:5px}.ex-book .x-days i{flex:1;text-align:center;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:2px 0;font-size:6.5px}
+.ex-book .x-days i b{display:block;font:700 9px var(--lat)}.ex-book .x-days i.x-on{background:var(--ink);color:#fff;box-shadow:none}
+.ex-book .x-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ex-book .x-slots i{font:600 7px var(--lat);text-align:center;padding:4px 0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.ex-book .x-slots i.x-x{opacity:.35;text-decoration:line-through}
+.ex-book .x-slots i.x-pk{animation:exPick var(--d,16s) steps(1) infinite}
+@keyframes exPick{0%,60%{background:#fff;color:inherit}61%,100%{background:var(--c);color:#fff}}
+.ex-book .x-team{display:flex;gap:5px;margin-top:2px}.ex-book .x-team span{flex:1;text-align:center;font-size:6.5px}
+.ex-book .x-team span:before{content:"";display:block;width:22px;height:22px;margin:0 auto 2px;border-radius:50%;background:linear-gradient(135deg,var(--t1),var(--t2))}
+/* 3 catalog */
+.ex-cat .x-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ex-cat .x-pc{background:#fff;border-radius:8px;padding:4px;box-shadow:0 1px 0 #0000000f;position:relative}
+.ex-cat .x-pc .x-im{display:block;height:44px;border-radius:6px;background:var(--t);position:relative;overflow:hidden}
+.ex-cat .x-pc .x-im:after{content:"";position:absolute;inset:28% 34% 10%;border-radius:4px 4px 8px 8px;background:#ffffff4d;box-shadow:0 -7px 0 -3px #ffffff66}
+.ex-cat .x-pc b{display:block;font-size:7.5px;font-weight:700;margin-top:3px}.ex-cat .x-pc small{display:block;font-size:6px;color:var(--mut)}
+.ex-cat .x-pc .x-pr{font:700 8px var(--lat);color:color-mix(in srgb,var(--c) 60%,#000)}.ex-cat .x-pc s{font:400 6.5px var(--lat);color:var(--mut);text-decoration:line-through;margin-inline-start:3px}
+.ex-cat .x-pc .x-add{position:absolute;bottom:4px;left:4px;width:13px;height:13px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:9px;line-height:1}
+.ex-cat .x-pc:nth-child(2) .x-add{animation:exTapS var(--d,14s) ease-in-out infinite}
+@keyframes exTapS{0%,30%,40%,100%{transform:none}35%{transform:scale(.7)}}
+.ex-cat .x-pc .x-best{position:absolute;top:6px;right:6px;font-size:5.5px;background:#fff;border-radius:3px;padding:0 3px;font-weight:700}
+.ex-cat .x-cart{display:flex;gap:3px;align-items:center;font:700 7px var(--ar)}
+.ex-cat .x-cart em{display:grid;place-items:center;width:12px;height:12px;border-radius:50%;background:var(--c);color:#fff;font:700 6.5px var(--lat)}
+.ex-cat .x-cart em:after{content:"2";animation:exCnt var(--d,14s) steps(1) infinite}
+@keyframes exCnt{0%,34%{content:"2"}35%,100%{content:"3"}}
+.ex-cat .x-rev{display:flex;gap:5px;margin-top:4px}.ex-cat .x-rev span{flex:1;background:#fff;border-radius:8px;padding:5px;font-size:6.5px;color:var(--mut)}.ex-cat .x-rev b{display:block;color:var(--ink);font-size:7px}
+/* 4 company profile */
+.ex-pro .x-hero{border-radius:8px;padding:12px 10px;color:#fff;background:linear-gradient(135deg,#141a3d,color-mix(in srgb,var(--c) 60%,#141a3d));position:relative;overflow:hidden;margin-bottom:6px}
+.ex-pro .x-hero:after{content:"";position:absolute;left:8px;bottom:0;width:54px;height:58px;background:linear-gradient(#ffffff40,#ffffff12);clip-path:polygon(0 100%,0 30%,30% 30%,30% 0,70% 0,70% 45%,100% 45%,100% 100%)}
+.ex-pro .x-hero b{display:block;font-size:12px;font-weight:700;max-width:62%;line-height:1.3}.ex-pro .x-hero small{display:block;font-size:7px;opacity:.85;max-width:60%;margin-top:3px}
+.ex-pro .x-hero em{display:inline-block;margin-top:6px;background:#fff;color:#141a3d;border-radius:99px;padding:1px 8px;font-size:7px;font-weight:700}
+.ex-pro .x-num{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px;text-align:center}
+.ex-pro .x-num span{background:#fff;border-radius:7px;padding:4px 0;font-size:6.5px;color:var(--mut)}.ex-pro .x-num b{display:block;font:700 11px var(--lat);color:var(--ink)}
+.ex-pro .x-sv{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.ex-pro .x-sv span{background:#fff;border-radius:7px;padding:5px;font-size:6px;color:var(--mut)}.ex-pro .x-sv b{display:block;font-size:7.5px;color:var(--ink);font-weight:700}
+.ex-pro .x-sv span:before{content:"";display:block;width:12px;height:12px;border-radius:4px;background:var(--c);opacity:.75;margin-bottom:3px}
+.ex-pro .x-gal{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;height:52px}.ex-pro .x-gal i{border-radius:6px;background:var(--t)}
+.ex-pro .x-cl{display:flex;gap:6px;justify-content:space-between;opacity:.55;margin-top:6px}.ex-pro .x-cl i{height:10px;flex:1;border-radius:3px;background:#c9c2b8}
+.ex-pro .x-ct{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}.ex-pro .x-ct .x-map{border-radius:7px;background:repeating-linear-gradient(45deg,#e6efe4 0 6px,#dbe7d8 6px 12px);position:relative}
+.ex-pro .x-ct .x-map:after{content:"";position:absolute;left:45%;top:35%;width:9px;height:9px;border-radius:50% 50% 50% 0;rotate:-45deg;background:#e0473c}
+.ex-pro .x-ct .x-f i{display:block;height:11px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);margin-bottom:3px}.ex-pro .x-ct .x-f em{display:block;text-align:center;background:var(--ink);color:#fff;border-radius:5px;font-size:7px;padding:2px}
+/* 5 bio */
+.ex-bio .x-cov{height:46px;margin:-16px -7px 0;background:linear-gradient(120deg,#ffb38a,var(--c),#9b7bff)}
+.ex-bio .x-av{display:block;width:38px;height:38px;border-radius:50%;margin:-19px auto 3px;border:3px solid var(--paper);background:radial-gradient(circle at 50% 38%,#6b4a3a 0 26%,transparent 27%),radial-gradient(ellipse at 50% 100%,#6b4a3a 0 45%,transparent 46%),#f1d7c4}
+.ex-bio .x-nm{text-align:center;font-weight:700;font-size:9.5px}.ex-bio .x-nm i{color:#3b82f6}
+.ex-bio .x-bi{text-align:center;color:var(--mut);font-size:7px;margin-bottom:5px}
+.ex-bio .x-so{display:flex;justify-content:center;gap:5px;margin-bottom:6px}.ex-bio .x-so i{width:15px;height:15px;border-radius:50%;background:var(--soft)}
+.ex-bio .x-ln{display:flex;align-items:center;gap:5px;margin-bottom:4px;padding:5px 7px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:7.5px;font-weight:700;animation:exIn 7s ease-out infinite both}
+.ex-bio .x-ln:before{content:"";width:11px;height:11px;border-radius:4px;background:var(--k,var(--c))}
+.ex-bio .x-ln:nth-of-type(2){animation-delay:.2s}.ex-bio .x-ln:nth-of-type(3){animation-delay:.4s}.ex-bio .x-ln:nth-of-type(4){animation-delay:.6s}.ex-bio .x-ln:nth-of-type(5){animation-delay:.8s}
+.ex-bio .x-ln.x-hot{background:var(--ink);color:#fff;box-shadow:none}
+@keyframes exIn{0%{opacity:0;transform:translateY(6px)}10%,90%{opacity:1;transform:none}100%{opacity:0}}
+.ex-bio .x-vid{height:56px;border-radius:9px;margin-top:6px;background:linear-gradient(135deg,#f6c28b,#e8794b);position:relative}
+.ex-bio .x-vid:after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:0;border-style:solid;border-width:7px 11px 7px 0;border-color:transparent #fff transparent transparent}
+/* 6 card */
+.ex-card .x-fl{width:196px;height:118px;margin-top:66px;perspective:700px}
+.ex-card .x-in{position:relative;height:100%;transform-style:preserve-3d;animation:exFlip 7s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes exFlip{0%,38%{transform:rotateY(0)}50%,88%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.ex-card .x-f,.ex-card .x-k{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;padding:12px 14px;box-shadow:0 16px 30px -10px #000,0 0 30px -8px var(--c)}
+.ex-card .x-f{background:linear-gradient(135deg,#fff,#f2ebe4);display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 8px}
+.ex-card .x-f .x-lg{grid-row:1/4;grid-column:2;width:30px;height:30px;border-radius:8px;background:var(--c);align-self:start}
+.ex-card .x-f b{font-size:12px;font-weight:700}.ex-card .x-f small{font-size:8px;color:color-mix(in srgb,var(--c) 70%,#000)}
+.ex-card .x-f .x-ls{grid-column:1/-1;display:grid;gap:1px;margin-top:6px;font:500 7px var(--lat);color:#5e5768;direction:ltr;text-align:right}
+.ex-card .x-k{transform:rotateY(180deg);background:var(--ink);display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;color:#fff;font-size:8px}
+.ex-card .x-k .x-qr{width:68px;height:68px;border-radius:7px;padding:6px}
+.ex-card .x-k em{display:inline-block;margin-top:6px;background:var(--c);color:#fff;border-radius:99px;padding:2px 8px;font-size:7px;font-weight:700}
+.ex-card .x-k b{display:block;font-size:9px;font-weight:700}
+/* 7 offer */
+.ex-off .x-dots{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle,var(--c) 1.2px,transparent 1.6px) 0 0/22px 22px,radial-gradient(circle,#ff6fae 1px,transparent 1.4px) 11px 9px/26px 26px;opacity:.45;animation:exFall 6s linear infinite}
+@keyframes exFall{to{background-position:0 110px,11px 140px}}
+.ex-off .x-mb{position:relative;z-index:1}
+.ex-off .x-top{text-align:center;padding:4px 0 6px}
+.ex-off .x-top small{display:inline-block;font-size:7px;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--c) 25%,#fff);color:#7a3b10}
+.ex-off .x-top b{display:block;font-size:12px;font-weight:700;margin:4px 0 6px}
+.ex-off .x-cd{display:flex;justify-content:center;gap:4px;direction:ltr}
+.ex-off .x-cd span{width:30px;padding:3px 0;border-radius:6px;background:var(--ink);color:#fff;font:700 11px/1.2 var(--lat);font-variant-numeric:tabular-nums}
+.ex-off .x-cd span em{display:block;font:400 6px var(--ar);opacity:.7}
+.ex-off .x-of{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.ex-off .x-of span{background:#fff;border-radius:7px;padding:5px;text-align:center;font-size:6.5px;color:var(--mut)}.ex-off .x-of b{display:block;font:700 11px var(--lat);color:#d0461f}
+.ex-off .x-rs{margin-top:6px;display:grid;grid-template-columns:1fr 1fr auto;gap:4px}.ex-off .x-rs i{height:13px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.ex-off .x-rs em{background:var(--ink);color:#fff;border-radius:5px;padding:0 7px;font-size:7px;line-height:13px}
+.ex-off .x-loc{display:flex;gap:5px;align-items:center;margin-top:6px;font-size:7px;color:var(--mut)}.ex-off .x-loc:before{content:"";width:9px;height:9px;border-radius:50% 50% 50% 0;rotate:-45deg;background:#e0473c}
+/* 8 order */
+.ex-ord .x-del{display:flex;gap:4px;margin-bottom:6px}.ex-ord .x-del i{flex:1;background:#fff;border-radius:7px;padding:3px;text-align:center;font-size:6.5px;color:var(--mut)}.ex-ord .x-del b{display:block;color:var(--ink);font-size:8px;font-weight:700}
+.ex-ord .x-q{display:flex;gap:3px;align-items:center;font:700 8px var(--lat)}
+.ex-ord .x-q i{width:12px;height:12px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:8px;line-height:1}.ex-ord .x-q i:last-child{background:var(--c);color:#fff}
+.ex-ord .x-q em:after{content:"1";animation:exQ var(--d,16s) steps(1) infinite}
+@keyframes exQ{0%,30%{content:"1"}31%,100%{content:"2"}}
+.ex-ord .x-sum{background:#fff;border-radius:9px;padding:6px;margin-top:6px;font-size:7px}.ex-ord .x-sum span{display:flex;justify-content:space-between;color:var(--mut)}
+.ex-ord .x-sum span.x-t{color:var(--ink);font-weight:700;font-size:8.5px;border-top:1px dashed var(--line);margin-top:3px;padding-top:3px}
+.ex-ord .x-sum .x-t u:before{content:"57";font-family:var(--lat);animation:exT var(--d,16s) steps(1) infinite}
+@keyframes exT{0%,30%{content:"57"}31%,100%{content:"85"}}
+.ex-ord .x-msg{position:absolute;z-index:6;inset:auto 8px 34px;border-radius:9px 9px 2px 9px;background:#dcf8c6;font-size:6.5px;padding:5px 7px;line-height:1.55;box-shadow:0 6px 14px #0003;opacity:0;animation:exToast var(--d,16s) ease-in-out infinite}
+/* apps band */
+.apps{margin-top:clamp(56px,6vw,84px)}
+.apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ap{padding:22px;display:flex;flex-direction:column;position:relative}
+.ap .bz-ex{height:300px}
+.ap>b{font-weight:600;font-size:20px}.ap>small{color:var(--c);font-size:13px}.ap p{font-size:15px;margin-top:10px}
+.ap .btn{margin-top:auto;width:100%;border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.ap p+.btn{margin-top:18px}
+/* app: nutrition */
+.ex-app .x-mp{height:320px;width:160px}
+.ex-app .x-hi{font-size:7px;color:var(--mut)}.ex-app .x-hi b{display:block;color:var(--ink);font-size:10px;font-weight:700}
+.ex-app .x-ring{position:relative;width:86px;height:86px;margin:6px auto 4px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--soft) 0);display:grid;place-items:center;animation:exRing 8s ease-in-out infinite}
+@property --v{syntax:"<number>";inherits:true;initial-value:62}
+@keyframes exRing{0%,20%{--v:48}60%,100%{--v:72}}
+.ex-app .x-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--paper)}
+.ex-app .x-ring span{position:relative;text-align:center;font-size:6.5px;color:var(--mut)}.ex-app .x-ring b{display:block;font:700 13px var(--lat);color:var(--ink)}
+.ex-app .x-mac{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}
+.ex-app .x-mac span{font-size:6.5px;color:var(--mut)}.ex-app .x-mac span b{display:block;color:var(--ink);font:700 8px var(--lat)}
+.ex-app .x-mac span i{display:block;height:3px;border-radius:3px;background:var(--soft);margin-top:2px;overflow:hidden}
+.ex-app .x-mac span i:after{content:"";display:block;height:100%;width:var(--w);background:var(--k);border-radius:3px}
+.ex-app .x-nav{position:absolute;z-index:5;inset:auto 0 0;height:24px;background:#fff;box-shadow:0 -1px 0 var(--line);display:flex;justify-content:space-around;align-items:center}
+.ex-app .x-nav i{width:11px;height:11px;border-radius:4px;background:var(--soft)}.ex-app .x-nav i.x-on{background:var(--c)}
+.ex-app .x-roll{padding-bottom:30px}
+/* dashboard */
+.ex-dash .x-mb{height:262px;width:94%}
+.ex-dash .x-lay{display:grid;grid-template-columns:1fr 46px;height:100%}
+.ex-dash .x-side{background:var(--ink);padding:8px 5px;display:grid;align-content:start;gap:6px;order:2}
+.ex-dash .x-side i{height:7px;border-radius:3px;background:#ffffff26}.ex-dash .x-side i.x-on{background:var(--c)}.ex-dash .x-side i:first-child{height:14px;width:14px;border-radius:5px;background:var(--c);margin-bottom:4px}
+.ex-dash .x-main{padding:7px 8px;overflow:hidden}
+.ex-dash .x-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}
+.ex-dash .x-kp span{background:#fff;border-radius:7px;padding:5px;font-size:6.5px;color:var(--mut)}.ex-dash .x-kp b{display:block;font:700 12px var(--lat);color:var(--ink)}
+.ex-dash .x-kp em{font:600 6px var(--lat);color:#1f9d55}
+.ex-dash .x-ch{background:#fff;border-radius:8px;padding:5px 6px;margin-bottom:6px}
+.ex-dash .x-ch svg{display:block;width:100%;height:58px}
+.ex-dash .x-ch path.x-l{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:260;stroke-dashoffset:260;animation:exDraw 7s ease-in-out infinite}
+.ex-dash .x-ch path.x-a{fill:color-mix(in srgb,var(--c) 18%,transparent);opacity:0;animation:exFade 7s ease-in-out infinite}
+@keyframes exDraw{0%,8%{stroke-dashoffset:260}55%,100%{stroke-dashoffset:0}}
+@keyframes exFade{0%,40%{opacity:0}60%,100%{opacity:1}}
+.ex-dash .x-tb{background:#fff;border-radius:8px;padding:3px 6px}
+.ex-dash .x-tb span{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;padding:3px 0;border-bottom:1px solid var(--soft);font-size:6.5px}
+.ex-dash .x-tb span:last-child{border:0}.ex-dash .x-tb small{color:var(--mut);font-size:6px}.ex-dash .x-tb em{font-size:6px;padding:0 5px;border-radius:99px;background:#e3f6ea;color:#1b7a43}.ex-dash .x-tb em.x-w{background:#fff3d6;color:#9a6200}
+.ex-dash .x-tb span:nth-child(2) em{animation:exStat 7s steps(1) infinite}
+@keyframes exStat{0%,50%{background:#fff3d6;color:#9a6200}51%,100%{background:#e3f6ea;color:#1b7a43}}
+/* tool: calculator */
+.ex-tool .x-mb{height:262px;width:92%}
+.ex-tool .x-w{padding:10px 12px}
+.ex-tool .x-w>b{display:block;font-size:11px;font-weight:700;margin-bottom:6px}
+.ex-tool .x-sl{margin-bottom:8px;font-size:7px;color:var(--mut)}.ex-tool .x-sl span{display:flex;justify-content:space-between}.ex-tool .x-sl span b{color:var(--ink);font:700 8.5px var(--lat)}
+.ex-tool .x-sl i{display:block;position:relative;height:4px;border-radius:4px;background:var(--soft);margin-top:4px}
+.ex-tool .x-sl i:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--x);border-radius:4px;background:var(--c);animation:exSl 6s ease-in-out infinite}
+.ex-tool .x-sl i:after{content:"";position:absolute;top:-4px;left:calc(var(--x) - 6px);width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--c),0 2px 4px #0003;animation:exSlK 6s ease-in-out infinite}
+@keyframes exSl{50%{width:calc(var(--x) + 14%)}}
+@keyframes exSlK{50%{left:calc(var(--x) + 14% - 6px)}}
+.ex-tool .x-seg{display:flex;gap:3px;margin-bottom:8px}.ex-tool .x-seg i{flex:1;text-align:center;border-radius:6px;background:var(--soft);padding:2px 0;font-size:7px}.ex-tool .x-seg i.x-on{background:var(--ink);color:#fff}
+.ex-tool .x-res{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,#fff),#fff);border-radius:10px;padding:8px}
+.ex-tool .x-res .x-g{display:block;width:58px;height:32px;border-radius:58px 58px 0 0;background:conic-gradient(from 270deg at 50% 100%,#58c27d 0 60deg,#f3c341 0 120deg,#e66a5a 0 180deg,transparent 0);position:relative;-webkit-mask:radial-gradient(circle at 50% 100%,transparent 16px,#000 17px);mask:radial-gradient(circle at 50% 100%,transparent 16px,#000 17px)}
+.ex-tool .x-res .x-nd{display:block;position:relative;width:58px;height:32px;margin-top:-32px;pointer-events:none}
+.ex-tool .x-res .x-nd:after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:24px;margin-left:-1px;background:var(--ink);transform-origin:50% 100%;rotate:-30deg;animation:exNd 6s ease-in-out infinite;border-radius:2px}
+@keyframes exNd{50%{rotate:12deg}}
+.ex-tool .x-res b{display:block;font:700 15px var(--lat)}.ex-tool .x-res b:after{content:"2,150";animation:exNum 6s steps(1) infinite}
+@keyframes exNum{0%,25%{content:"2,150"}26%,50%{content:"2,280"}51%,75%{content:"2,390"}76%,100%{content:"2,280"}}
+.ex-tool .x-res small{font-size:7px;color:var(--mut)}
+.ex-tool .x-tip{margin-top:6px;font-size:7px;color:var(--mut);background:#fff;border-radius:8px;padding:5px 7px;box-shadow:inset 0 0 0 1px var(--line)}
+/* run only on screen */
+.bz-ex,.bz-ex *{animation-play-state:paused}
+.bz-ex.run,.bz-ex.run *{animation-play-state:running}
+@media(max-width:1100px){.apps-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:699px){.apps-grid{grid-template-columns:1fr}.bz-ex{height:270px}}
+.ex-ord .x-sum em:after{content:"1";animation:exQ var(--d,16s) steps(1) infinite}
 </style>
 </head>
 <body>
@@ -740,29 +950,6 @@ option{background:#100d21}
       </button>
     </div>
     <div class="orbit-floor" aria-hidden="true"></div>
-    <div class="orbit-sub"><h3>نماذج تجريبية لأنشطة مختلفة</h3><p>تشوف فيها وش ممكن أسوي لنشاطك. هذي نماذج للتجربة وليست مشاريع عملاء</p></div>
-    <div class="orbit-row demos" role="list" aria-label="نماذج تجريبية">
-      <button type="button" class="stand demo" role="listitem" data-order="صفحة طلبات" style="--dbg:#fff1e0;--dink:#3b2414;--dacc:#d4622b;--accent:#ff9b6c">
-        <span class="dm-screen" aria-hidden="true"><span class="dm-nav"><b>مطعم السفرة</b><i></i><i></i></span><span class="dm-hero"><strong>أطباق بيتية تجيك لين بابك</strong><em>اطلب الحين</em></span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-food"/></svg></span>
-        <span class="demo-tag">نموذج تجريبي</span>
-        <span class="demo-info"><b>مطعم</b><small>منيو بالصور وطلب مباشر على الواتساب</small><strong>اطلب مثله</strong></span>
-      </button>
-      <button type="button" class="stand demo" role="listitem" data-order="موقع عيادة أو أخصائي" style="--dbg:#e9f7f5;--dink:#0f3b3a;--dacc:#14a39a;--accent:#4cf7cf">
-        <span class="dm-screen" aria-hidden="true"><span class="dm-nav"><b>عيادة صحتك</b><i></i><i></i></span><span class="dm-hero"><strong>موعدك جاهز بدون انتظار</strong><em>احجز موعد</em></span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-pulse"/></svg></span>
-        <span class="demo-tag">نموذج تجريبي</span>
-        <span class="demo-info"><b>عيادة</b><small>الخدمات والأطباء وحجز موعد بضغطة</small><strong>اطلب مثله</strong></span>
-      </button>
-      <button type="button" class="stand demo" role="listitem" data-order="كتالوج منتجات" style="--dbg:#f6efff;--dink:#2e1a47;--dacc:#8a4fd8;--accent:#bc8aff">
-        <span class="dm-screen" aria-hidden="true"><span class="dm-nav"><b>دار العود</b><i></i><i></i></span><span class="dm-hero"><strong>عطور تترك أثرها بعدك</strong><em>تسوّق العطور</em></span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-perfume"/></svg></span>
-        <span class="demo-tag">نموذج تجريبي</span>
-        <span class="demo-info"><b>متجر عطور</b><small>كتالوج عطور والطلب برسالة جاهزة</small><strong>اطلب مثله</strong></span>
-      </button>
-      <button type="button" class="stand demo" role="listitem" data-order="بروفايل شركة" style="--dbg:#eef3ff;--dink:#13234a;--dacc:#2f5bd3;--accent:#719aff">
-        <span class="dm-screen" aria-hidden="true"><span class="dm-nav"><b>مكتب الديار</b><i></i><i></i></span><span class="dm-hero"><strong>بيتك الجاي يبدأ من هنا</strong><em>شوف العقارات</em></span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-building"/></svg></span>
-        <span class="demo-tag">نموذج تجريبي</span>
-        <span class="demo-info"><b>مكتب عقاري</b><small>العقارات المتاحة وتواصل سريع مع المكتب</small><strong>اطلب مثله</strong></span>
-      </button>
-    </div>
   </div>
   <details class="work-info wrap">
     <summary>تفاصيل الأعمال والنماذج</summary>
@@ -798,16 +985,25 @@ option{background:#100d21}
     <div class="biz">
       <div class="biz-head"><h3>حلول جاهزة لكل نشاط</h3><p>أشياء بسيطة وسريعة، تطلع لنشاطك حضور يرتّب شغلك ويجيب لك زباين.</p></div>
       <div class="biz-grid" id="bizgrid">
-        <article class="bz" style="--c:var(--sun)"><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-cup"/></svg></span><b>منيو إلكتروني</b><small>للكافيهات والمطاعم</small><p>منيو بالصور والأسعار يفتح من باركود على الطاولة. بدون اشتراك شهري، وتحديث الأسعار برسالة.</p><span class="bz-p">يبدأ من <b>350</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="منيو إلكتروني">اطلب</button></article>
-        <article class="bz" style="--c:var(--pink)"><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-date"/></svg></span><b>صفحة حجز</b><small>للصالونات والمشاغل والحلاقين</small><p>خدماتك وأسعارك وزر حجز على الواتساب، بدون اتصالات كثيرة.</p><span class="bz-p">يبدأ من <b>600</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة حجز">اطلب</button></article>
-        <article class="bz" style="--c:var(--mint)"><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-bag"/></svg></span><b>كتالوج منتجات</b><small>للمحلات والأسر المنتجة</small><p>منتجاتك بالصور، والعميل يطلب برسالة واتساب جاهزة.</p><span class="bz-p">يبدأ من <b>700</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="كتالوج منتجات">اطلب</button></article>
-        <article class="bz" style="--c:var(--lilac)"><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-building"/></svg></span><b>بروفايل شركة</b><small>للشركات والمؤسسات</small><p>موقع تعريفي مرتب: من نحن، خدماتنا، أعمالنا، وتواصل.</p><span class="bz-p">يبدأ من <b>1,800</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بروفايل شركة">اطلب</button></article>
-        <article class="bz extra" style="--c:#7c9bff"><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-link"/></svg></span><b>رابط البايو</b><small>لأصحاب الحسابات والمؤثرين</small><p>صفحة وحدة بكل روابطك بشكل يشبهك، بدل روابط التطبيقات الجاهزة.</p><span class="bz-p">يبدأ من <b>250</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="رابط البايو">اطلب</button></article>
-        <article class="bz extra" style="--c:var(--coral)"><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-card"/></svg></span><b>بطاقة أعمال رقمية</b><small>للموظفين وأصحاب المهن</small><p>بطاقة برابط وباركود: اسمك وعملك وأرقامك، تحفظ بضغطة.</p><span class="bz-p">يبدأ من <b>200</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بطاقة أعمال رقمية">اطلب</button></article>
-        <article class="bz extra" style="--c:#ffb27d"><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg></span><b>صفحة عرض أو مناسبة</b><small>للعروض والافتتاحات والدعوات</small><p>صفحة لعرض خاص أو افتتاح فرع أو دعوة، مع عداد تنازلي.</p><span class="bz-p">يبدأ من <b>300</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة عرض أو مناسبة">اطلب</button></article>
-        <article class="bz extra" style="--c:var(--sun)"><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-food"/></svg></span><b>صفحة طلبات</b><small>للمطاعم والتوصيل المنزلي</small><p>يختار العميل طلبه، والطلب يوصلك مرتب على الواتساب.</p><span class="bz-p">يبدأ من <b>900</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة طلبات">اطلب</button></article>
+        <article class="bz" style="--c:var(--sun)"><div class="bz-ex ex-menu" aria-hidden="true" style="--d:18s"><span class="lbl">مثال</span><div class="x-mp"><div class="x-sc"><div class="x-roll"><div class="x-nv"><span class="x-lg">قهوة المساء</span><i class="x-mn"></i></div><div class="x-srch">ابحث في المنيو...</div><div class="x-ban" style="--b1:#3b2414;--b2:#c9925c"><b>عرض الصباح</b><small>قهوة + كرواسون بـ 20 ريال لين 11 الظهر</small></div><div class="x-chp"><i class="x-on">القهوة</i><i>الحلا</i><i>البارد</i><i>الفطور</i></div><div class="x-h">القهوة <small>٦ أصناف</small></div><div class="x-it"><i class="x-ph" style="--p1:#f3e1c8;--p2:#a86a3d"></i><div class="x-tx"><b>قهوة سعودية<em class="x-tg">الأكثر طلبًا</em></b><small>بالهيل والزعفران · <i class="x-kcal">5 سعرات</i></small></div><span class="x-pr">12</span></div><div class="x-it"><i class="x-ph" style="--p1:#fff;--p2:#d8b48d"></i><div class="x-tx"><b>لاتيه</b><small>حليب طازج ودبل شوت · <i class="x-kcal">190 سعرة</i></small></div><span class="x-pr">16</span></div><div class="x-it"><i class="x-ph" style="--p1:#5b3420;--p2:#8a5a3b"></i><div class="x-tx"><b>V60 إثيوبي<em class="x-tg">جديد</em></b><small>نكهة توت وحمضيات · <i class="x-kcal">5 سعرات</i></small></div><span class="x-pr">18</span></div><div class="x-h">الحلا <small>٤ أصناف</small></div><div class="x-it"><i class="x-ph" style="--p1:#8a5a3b;--p2:#c79a6b"></i><div class="x-tx"><b>كيكة تمر</b><small>بصوص التوفي · <i class="x-kcal">340 سعرة</i></small></div><span class="x-pr">18</span></div><div class="x-it"><i class="x-ph" style="--p1:#f6e7b0;--p2:#e7b84f"></i><div class="x-tx"><b>كرواسون زبدة</b><small>يُخبز كل صباح · <i class="x-kcal">270 سعرة</i></small></div><span class="x-pr">11</span></div><div class="x-it"><i class="x-ph" style="--p1:#fff6ee;--p2:#e7a0a0"></i><div class="x-tx"><b>تشيز كيك توت</b><small>حصة فردية · <i class="x-kcal">410 سعرة</i></small></div><span class="x-pr">22</span></div><span class="x-wa">نادِ الكاشير على طاولة 12</span></div><span class="x-qrb"><i class="x-qr"></i>امسح المنيو</span></div></div></div><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-cup"/></svg></span><b>منيو إلكتروني</b><small>للكافيهات والمطاعم</small><p>منيو بالصور والأسعار يفتح من باركود على الطاولة. بدون اشتراك شهري، وتحديث الأسعار برسالة.</p><span class="bz-p">يبدأ من <b>350</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="منيو إلكتروني">اطلب</button></article>
+        <article class="bz" style="--c:var(--pink)"><div class="bz-ex ex-book" aria-hidden="true" style="--d:18s"><span class="lbl">مثال</span><div class="x-mp"><div class="x-sc"><div class="x-roll"><div class="x-nv"><span class="x-lg">صالون لمسة</span><i class="x-mn"></i></div><div class="x-rat"><i class="x-stars">★★★★★</i> 4.9 · 213 تقييم · حي الياسمين</div><div class="x-h">اختاري الخدمة</div><div class="x-svc"><div class="x-it"><i class="x-ph" style="--p1:#fde2ec;--p2:#e77aa5"></i><div class="x-tx"><b>قص وتشذير</b><small>45 دقيقة</small></div><span class="x-pr">80</span></div><div class="x-it x-on"><i class="x-ph" style="--p1:#f8d4b4;--p2:#b56b3a"></i><div class="x-tx"><b>صبغة كاملة</b><small>ساعتين · تشمل الغسيل</small></div><span class="x-pr">250</span></div><div class="x-it"><i class="x-ph" style="--p1:#efe3ff;--p2:#9b7bff"></i><div class="x-tx"><b>تسريحة مناسبات</b><small>60 دقيقة</small></div><span class="x-pr">180</span></div></div><div class="x-h">اليوم</div><div class="x-days"><i>أحد<b>12</b></i><i class="x-on">اثنين<b>13</b></i><i>ثلاثاء<b>14</b></i><i>أربعاء<b>15</b></i></div><div class="x-h">الوقت المتاح</div><div class="x-slots"><i>4:00</i><i class="x-x">4:30</i><i>5:00</i><i>5:30</i><i class="x-pk">6:00</i><i class="x-x">6:30</i><i>7:00</i><i>7:30</i><i class="x-x">8:00</i></div><div class="x-h">فريق الصالون</div><div class="x-team"><span style="--t1:#f6b8c9;--t2:#c9567d">سارة</span><span style="--t1:#ffd7a8;--t2:#c97a2b">ريم</span><span style="--t1:#d9ccff;--t2:#7b5ccf">هند</span></div><span class="x-wa">احجزي على الواتساب</span></div><span class="x-toast">✓ تم الحجز: صبغة كاملة · الاثنين 6:00 م</span></div></div></div><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-date"/></svg></span><b>صفحة حجز</b><small>للصالونات والمشاغل والحلاقين</small><p>خدماتك وأسعارك وزر حجز على الواتساب، بدون اتصالات كثيرة.</p><span class="bz-p">يبدأ من <b>600</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة حجز">اطلب</button></article>
+        <article class="bz" style="--c:var(--mint)"><div class="bz-ex ex-cat" aria-hidden="true" style="--d:16s"><span class="lbl">مثال</span><div class="x-mb"><div class="x-ubar"><i></i><i></i><i></i><span>bait-albakhoor.sa</span></div><div class="x-sc"><div class="x-roll"><div class="x-nv"><span class="x-lg">بيت البخور</span><span class="x-cart">السلة <em></em></span></div><div class="x-srch">ابحث عن عود، دهن، بخور...</div><div class="x-ban" style="--b1:#4a2c1d;--b2:#b07a4f"><b>تشكيلة الشتاء وصلت</b><small>توصيل مجاني فوق 300 ريال داخل الرياض</small></div><div class="x-chp"><i class="x-on">الكل</i><i>عود</i><i>دهن</i><i>بخور</i><i>هدايا</i></div><div class="x-grid"><span class="x-pc"><span class="x-im" style="--t:linear-gradient(135deg,#6b3f2a,#b07a4f)"></span><span class="x-best">الأكثر مبيعًا</span><b>عود كمبودي</b><small>تولة · ثبات عالي</small><span class="x-pr">220</span><s>260</s><i class="x-add">+</i></span><span class="x-pc"><span class="x-im" style="--t:linear-gradient(135deg,#e9c46a,#c98b2b)"></span><b>دهن ورد طائفي</b><small>3 مل</small><span class="x-pr">140</span><i class="x-add">+</i></span><span class="x-pc"><span class="x-im" style="--t:linear-gradient(135deg,#7b5ea7,#c3a6e6)"></span><b>مبخرة سيراميك</b><small>صناعة يدوية</small><span class="x-pr">95</span><i class="x-add">+</i></span><span class="x-pc"><span class="x-im" style="--t:linear-gradient(135deg,#8d6e63,#d7b49e)"></span><b>بخور معطّر</b><small>علبة 50 قطعة</small><span class="x-pr">60</span><i class="x-add">+</i></span><span class="x-pc"><span class="x-im" style="--t:linear-gradient(135deg,#2f4858,#86bbd8)"></span><b>بوكس هدية</b><small>عود + دهن + مبخرة</small><span class="x-pr">390</span><s>450</s><i class="x-add">+</i></span><span class="x-pc"><span class="x-im" style="--t:linear-gradient(135deg,#9c2f45,#e47c8c)"></span><b>مسك أبيض</b><small>علبة 12 جرام</small><span class="x-pr">75</span><i class="x-add">+</i></span></div><div class="x-h">آراء العملاء</div><div class="x-rev"><span><b class="x-stars">★★★★★</b>ريحة العود تجنن ووصل بيومه</span><span><b class="x-stars">★★★★★</b>التغليف فخم ويصلح هدية</span></div><span class="x-wa">أرسل طلبك على الواتساب</span></div></div></div></div><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-bag"/></svg></span><b>كتالوج منتجات</b><small>للمحلات والأسر المنتجة</small><p>منتجاتك بالصور، والعميل يطلب برسالة واتساب جاهزة.</p><span class="bz-p">يبدأ من <b>700</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="كتالوج منتجات">اطلب</button></article>
+        <article class="bz" style="--c:var(--lilac)"><div class="bz-ex ex-pro" aria-hidden="true" style="--d:18s"><span class="lbl">مثال</span><div class="x-mb"><div class="x-ubar"><i></i><i></i><i></i><span>albunyan.com.sa</span></div><div class="x-sc"><div class="x-roll"><div class="x-nv"><span class="x-lg">مؤسسة البنيان</span><span style="font-weight:400;font-size:6.5px;color:#7b7489">من نحن · خدماتنا · أعمالنا · تواصل</span></div><div class="x-hero"><b>نبني مشروعك من الأساس لين التسليم</b><small>مقاولات عامة وتشطيبات للفلل والمباني التجارية منذ 2009</small><em>اطلب عرض سعر</em></div><div class="x-num"><span><b>120+</b>مشروع مسلّم</span><span><b>15</b>سنة خبرة</span><span><b>40</b>مهندس وفني</span></div><div class="x-h">خدماتنا</div><div class="x-sv"><span><b>بناء عظم</b>فلل ومبانٍ تجارية</span><span><b>تشطيب</b>تسليم مفتاح</span><span><b>ترميم</b>وصيانة شاملة</span></div><div class="x-h">من أعمالنا <small>شوف الكل</small></div><div class="x-gal"><i style="--t:linear-gradient(135deg,#c7b7a3,#8a7865)"></i><i style="--t:linear-gradient(135deg,#a3b8c7,#5f7a8c)"></i><i style="--t:linear-gradient(135deg,#d8c6a5,#a88b5b)"></i></div><div class="x-h">عملاؤنا</div><div class="x-cl"><i></i><i></i><i></i><i></i></div><div class="x-h">تواصل معنا</div><div class="x-ct"><span class="x-map"></span><span class="x-f"><i></i><i></i><em>أرسل</em></span></div></div></div></div></div><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-building"/></svg></span><b>بروفايل شركة</b><small>للشركات والمؤسسات</small><p>موقع تعريفي مرتب: من نحن، خدماتنا، أعمالنا، وتواصل.</p><span class="bz-p">يبدأ من <b>1,800</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بروفايل شركة">اطلب</button></article>
+        <article class="bz extra" style="--c:#7c9bff"><div class="bz-ex ex-bio" aria-hidden="true" style="--d:14s"><span class="lbl">مثال</span><div class="x-mp"><div class="x-sc"><div class="x-roll"><div class="x-cov"></div><span class="x-av"></span><div class="x-nm">نورة تطبخ <i>✔</i></div><div class="x-bi">وصفات بيتية سهلة كل يوم · الرياض</div><div class="x-so"><i></i><i></i><i></i><i></i></div><span class="x-ln" style="--k:#fffc00">سناب شات: يوميات المطبخ</span><span class="x-ln" style="--k:#111">تيك توك: وصفات بدقيقة</span><span class="x-ln" style="--k:#ff9f43">كتاب وصفاتي (PDF)</span><span class="x-ln" style="--k:#25d366">طلبات الكيك على الواتساب</span><span class="x-ln x-hot" style="--k:#ff4fa3">للإعلانات والتعاون</span><div class="x-h">آخر فيديو</div><div class="x-vid"></div></div></div></div></div><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-link"/></svg></span><b>رابط البايو</b><small>لأصحاب الحسابات والمؤثرين</small><p>صفحة وحدة بكل روابطك بشكل يشبهك، بدل روابط التطبيقات الجاهزة.</p><span class="bz-p">يبدأ من <b>250</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="رابط البايو">اطلب</button></article>
+        <article class="bz extra" style="--c:var(--coral)"><div class="bz-ex ex-card" aria-hidden="true"><span class="lbl">مثال</span><div class="x-fl"><div class="x-in"><div class="x-f"><i class="x-lg"></i><b>م. خالد الحربي</b><small>مهندس مدني · شركة الأفق</small><span class="x-ls"><span>+966 5X XXX XXXX</span><span>khalid@alofuq.sa</span><span>Riyadh, KSA</span></span></div><div class="x-k"><i class="x-qr"></i><span><b>امسح الباركود</b>ورقمي ينحفظ في جوالك بضغطة<br><em>حفظ جهة الاتصال</em></span></div></div></div></div><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-card"/></svg></span><b>بطاقة أعمال رقمية</b><small>للموظفين وأصحاب المهن</small><p>بطاقة برابط وباركود: اسمك وعملك وأرقامك، تحفظ بضغطة.</p><span class="bz-p">يبدأ من <b>200</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بطاقة أعمال رقمية">اطلب</button></article>
+        <article class="bz extra" style="--c:#ffb27d"><div class="bz-ex ex-off" aria-hidden="true" style="--d:16s"><span class="lbl">مثال</span><span class="x-dots"></span><div class="x-mb"><div class="x-ubar"><i></i><i></i><i></i><span>alhara-burger.sa/opening</span></div><div class="x-sc"><div class="x-roll"><div class="x-top"><small>افتتاح الفرع الجديد</small><b>فرعنا في الملقا يفتح قريب</b><div class="x-cd" data-cd><span>03<em>يوم</em></span><span>14<em>ساعة</em></span><span>27<em>دقيقة</em></span><span>59<em>ثانية</em></span></div></div><div class="x-h">عروض أول أسبوع</div><div class="x-of"><span><b>30%</b>على كل المنيو</span><span><b>1+1</b>على البرجر</span><span><b>مجانًا</b>حلا لأول 100</span></div><div class="x-h">سجّل وتوصلك هدية الافتتاح</div><div class="x-rs"><i></i><i></i><em>سجّل</em></div><div class="x-loc">طريق أنس بن مالك، حي الملقا · افتح الخريطة</div></div></div></div></div><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg></span><b>صفحة عرض أو مناسبة</b><small>للعروض والافتتاحات والدعوات</small><p>صفحة لعرض خاص أو افتتاح فرع أو دعوة، مع عداد تنازلي.</p><span class="bz-p">يبدأ من <b>300</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة عرض أو مناسبة">اطلب</button></article>
+        <article class="bz extra" style="--c:var(--sun)"><div class="bz-ex ex-ord" aria-hidden="true" style="--d:18s"><span class="lbl">مثال</span><div class="x-mp"><div class="x-sc"><div class="x-roll"><div class="x-nv"><span class="x-lg">برجر الحارة</span><i class="x-mn"></i></div><div class="x-del"><i><b>30-40</b>دقيقة</i><i><b>15</b>ريال توصيل</i><i><b class="x-stars">★ 4.8</b>تقييم</i></div><div class="x-chp"><i class="x-on">البرجر</i><i>الجانبية</i><i>المشروبات</i></div><div class="x-it"><i class="x-ph" style="--p1:#f2c14e;--p2:#8b4a24"></i><div class="x-tx"><b>برجر لحم سماش</b><small>دبل لحم، شيدر، صوص الحارة</small></div><span class="x-q"><i>−</i><em></em><i>+</i></span></div><div class="x-it"><i class="x-ph" style="--p1:#ffe08a;--p2:#e0a43b"></i><div class="x-tx"><b>بطاطس بالجبن</b><small>حجم كبير</small></div><span class="x-q"><i>−</i>1<i>+</i></span></div><div class="x-it"><i class="x-ph" style="--p1:#fff;--p2:#c9e4f5"></i><div class="x-tx"><b>ليموناضة نعناع</b><small>400 مل</small></div><span class="x-pr">12</span></div><div class="x-it"><i class="x-ph" style="--p1:#ffd7d7;--p2:#d9534f"></i><div class="x-tx"><b>برجر دجاج حار</b><small>صوص هالبينو</small></div><span class="x-pr">24</span></div><div class="x-sum"><span>البرجر × <em></em></span><span>بطاطس بالجبن<u>14</u></span><span>التوصيل<u>15</u></span><span class="x-t">المجموع<u> ريال</u></span></div><span class="x-wa">أرسل الطلب على الواتساب</span></div><span class="x-msg">📩 طلب جديد<br>2 برجر لحم سماش، 1 بطاطس بالجبن<br>المجموع 85 ريال · حي النرجس</span></div></div></div><span class="bz-e"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-food"/></svg></span><b>صفحة طلبات</b><small>للمطاعم والتوصيل المنزلي</small><p>يختار العميل طلبه، والطلب يوصلك مرتب على الواتساب.</p><span class="bz-p">يبدأ من <b>900</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة طلبات">اطلب</button></article>
       </div>
       <div class="more-row"><button type="button" class="btn sm more-btn" data-more="bizgrid" aria-expanded="false">شوف باقي الحلول (4) ↓</button></div>
+    <div class="apps">
+      <div class="biz-head"><h3>تطبيقات ومنصات وأدوات</h3><p>أصمم وأبني برامج تشتغل فعلًا: تطبيق جوال، ولوحة تحكم لنشاطك، وأدوات تفاعلية داخل موقعك. هذي أمثلة توضيحية للشكل اللي ممكن تستلمه.</p></div>
+      <div class="apps-grid">
+        <article class="ap glass" style="--c:#4cd6a0"><div class="bz-ex ex-app" aria-hidden="true" style="--d:14s"><span class="lbl">مثال</span><div class="x-mp"><div class="x-sc"><div class="x-roll"><div class="x-hi">صباح الخير<b>أ. ريم 👋</b></div><div class="x-ring"><span><b>1,340</b>من 2,000 سعرة</span></div><div class="x-mac"><span>بروتين<b>82 جم</b><i style="--w:68%;--k:#4cd6a0"></i></span><span>كارب<b>140 جم</b><i style="--w:55%;--k:#f3c341"></i></span><span>دهون<b>38 جم</b><i style="--w:42%;--k:#ff8a8a"></i></span></div><div class="x-h">وجبات اليوم <small>أضف +</small></div><div class="x-it"><i class="x-ph" style="--p1:#fff4d6;--p2:#e7b84f"></i><div class="x-tx"><b>الفطور</b><small>بيض، خبز بر، خيار · 420 سعرة</small></div><span class="x-pr">✓</span></div><div class="x-it"><i class="x-ph" style="--p1:#e6f7ee;--p2:#4cd6a0"></i><div class="x-tx"><b>الغداء</b><small>رز بسمتي ودجاج مشوي · 610 سعرة</small></div><span class="x-pr">✓</span></div><div class="x-it"><i class="x-ph" style="--p1:#f0ebe4;--p2:#c9b8ff"></i><div class="x-tx"><b>العشاء</b><small>لسه ما سجلتيه</small></div><span class="x-pr">+</span></div><div class="x-h">الماء</div><div class="x-chp"><i class="x-on">💧</i><i class="x-on">💧</i><i class="x-on">💧</i><i class="x-on">💧</i><i>💧</i><i>💧</i></div></div><div class="x-nav"><i class="x-on"></i><i></i><i></i><i></i></div></div></div></div><b>تطبيق جوال</b><small>للعيادات والمدربين والمتاجر</small><p>تطبيق يستخدمه عميلك كل يوم: متابعة، وتذكير، وطلبات. مثل تطبيق مِيزان اللي أشتغل عليه.</p><button type="button" class="btn sm" data-order="تصميم تطبيق جوال">اطلب</button></article>
+        <article class="ap glass" style="--c:#758fff"><div class="bz-ex ex-dash" aria-hidden="true"><span class="lbl">مثال</span><div class="x-mb"><div class="x-ubar"><i></i><i></i><i></i><span>dashboard.sehatak.sa</span></div><div class="x-lay"><div class="x-main"><div class="x-nv"><span class="x-lg">لوحة عيادة صحتك</span><span style="font-weight:400;font-size:6.5px;color:#7b7489">الاثنين 13 يناير</span></div><div class="x-kp"><span>مواعيد اليوم<b>24</b><em>+12%</em></span><span>مرضى جدد<b>6</b><em>+2</em></span><span>نسبة الحضور<b>92%</b><em>+4%</em></span></div><div class="x-ch"><div class="x-h" style="margin:0 0 2px">الحجوزات هذا الشهر</div><svg viewBox="0 0 200 58" preserveAspectRatio="none"><path class="x-a" d="M0 50 C20 44 30 46 45 38 S75 30 90 34 S120 20 135 22 S165 10 180 12 L200 8 V58 H0Z"/><path class="x-l" d="M0 50 C20 44 30 46 45 38 S75 30 90 34 S120 20 135 22 S165 10 180 12 L200 8"/></svg></div><div class="x-tb"><span><b>سعد العتيبي</b><small>تغذية علاجية · 4:00</small><em>حضر</em></span><span><b>منى القحطاني</b><small>متابعة وزن · 4:30</small><em class="x-w">انتظار</em></span><span><b>فهد الدوسري</b><small>استشارة · 5:00</small><em class="x-w">انتظار</em></span></div></div><div class="x-side"><i></i><i class="x-on"></i><i></i><i></i><i></i></div></div></div></div><b>منصة ولوحة تحكم</b><small>لإدارة المواعيد والعملاء والطلبات</small><p>كل أرقام نشاطك في شاشة وحدة: الحجوزات، والعملاء، والتقارير، بدون جداول إكسل.</p><button type="button" class="btn sm" data-order="منصة أو لوحة تحكم">اطلب</button></article>
+        <article class="ap glass" style="--c:#ff9fcf"><div class="bz-ex ex-tool" aria-hidden="true"><span class="lbl">مثال</span><div class="x-mb"><div class="x-ubar"><i></i><i></i><i></i><span>clinic.sa/calories</span></div><div class="x-w"><b>احسب احتياجك اليومي من السعرات</b><div class="x-seg"><i class="x-on">أنثى</i><i>ذكر</i></div><div class="x-sl"><span>الوزن<b>68 كجم</b></span><i style="--x:46%"></i></div><div class="x-sl"><span>الطول<b>163 سم</b></span><i style="--x:58%"></i></div><div class="x-sl"><span>النشاط<b>متوسط</b></span><i style="--x:40%"></i></div><div class="x-res"><div><span class="x-g"></span><span class="x-nd"></span></div><div><small>احتياجك اليومي تقريبًا</small><b></b><small>سعرة · لثبات الوزن</small></div></div><div class="x-tip">تبي خطة مفصلة؟ احجز موعد مع الأخصائية بضغطة</div></div></div></div><b>أداة تفاعلية</b><small>حاسبات واختبارات داخل موقعك</small><p>أداة يجربها الزائر ويطلع بنتيجة فورية، وتجيب لك عملاء مهتمين فعلًا.</p><button type="button" class="btn sm" data-order="أداة تفاعلية">اطلب</button></article>
+      </div>
+    </div>
+
     </div>
 
     <div class="all-svc">
@@ -1322,11 +1518,19 @@ document.querySelectorAll('.more-btn').forEach(button=>{
   };
 });
 
+
+// ---------- examples: run only on screen; live countdown ----------
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)),{rootMargin:'80px'});
+document.querySelectorAll('.bz-ex').forEach(el=>io.observe(el));
+const cd=document.querySelector('[data-cd]'); if(!cd) return; const parts=[...cd.children].map(p=>p.firstChild);
+const end=Date.now()+((3*24+14)*60+27)*60000+59000;
+setInterval(()=>{if(!cd.closest('.run'))return;const t=Math.max(0,Math.floor((end-Date.now())/1000));const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];parts.forEach((p,i)=>p.nodeValue=String(v[i]).padStart(2,'0'));},1000);})();
+
 // ---------- order popup ----------
 (()=>{
   const dlg=$('order'),sel=$('o-svc');
   const solutions=Array.from(document.querySelectorAll('.bz-btn'),b=>b.dataset.order);
-  const SVCS=['مشروع جديد',...CARDS.map(c=>c.t),...solutions,'خدمة أخرى'];
+  const SVCS=['مشروع جديد',...CARDS.map(c=>c.t),...solutions,'تصميم تطبيق جوال','منصة أو لوحة تحكم','خدمة أخرى'];
   document.querySelectorAll('[data-order]').forEach(button=>{
     button.setAttribute('aria-haspopup','dialog');
     if(button.classList.contains('bz-btn')) button.setAttribute('aria-label','اطلب '+button.dataset.order);
