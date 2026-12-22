@@ -867,6 +867,23 @@ option{background:#100d21}
 .ab-list b{display:block;font-size:15.5px;font-weight:600}
 .ab-list span{display:block;font-size:14px;color:var(--dim);line-height:1.7}
 @media(max-width:900px){.ab-grid{grid-template-columns:1fr}.ab-nums{grid-template-columns:1fr 1fr}}
+
+/* ---------- available badge + live odometer numbers ---------- */
+@keyframes availPulse{0%{box-shadow:0 0 0 0 #3ef0a066}70%{box-shadow:0 0 0 9px #3ef0a000}100%{box-shadow:0 0 0 0 #3ef0a000}}
+.avail,.avail-nav{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:#d9fbe9;border:1px solid #3ef0a04d;background:#3ef0a012;border-radius:99px;padding:5px 14px 5px 12px;backdrop-filter:blur(8px)}
+.avail i,.avail-nav i{width:8px;height:8px;border-radius:50%;background:#3ef0a0;box-shadow:0 0 10px #3ef0a0;animation:availPulse 2s ease-out infinite}
+.avail{margin-bottom:18px}
+.avail-nav{font:500 12px var(--ar);padding:3px 11px;margin-left:8px;white-space:nowrap}
+@media(max-width:1180px){.avail-nav{display:none}}
+.live-nums{display:flex;gap:clamp(18px,3vw,40px);margin-top:34px;flex-wrap:wrap}
+.live-nums div{display:grid;gap:4px;padding-inline-start:14px;border-inline-start:1px solid #ffffff26}
+.live-nums div:first-child{padding-inline-start:0;border:0}
+.live-nums div>span{font-size:13px;color:var(--dim)}
+.odo{display:inline-flex;direction:ltr;justify-content:flex-end;font:700 clamp(30px,2.6vw,40px)/1 var(--lat);color:#fff;text-shadow:0 0 22px #a47bff66;height:1em;overflow:hidden}
+.odo .col{display:flex;flex-direction:column;transition:transform 1.6s cubic-bezier(.2,.9,.2,1)}
+.odo .col i{font-style:normal;height:1em;line-height:1}
+.odo .suf{color:var(--pink);margin-left:2px}
+@media(prefers-reduced-motion:reduce){.avail i,.avail-nav i{animation:none}.odo .col{transition:none}}
 </style>
 </head>
 <body>
@@ -909,7 +926,7 @@ option{background:#100d21}
   <a class="brand" href="#top" dir="ltr">ALIZZ<span>.</span></a>
   <button id="menu" aria-expanded="false" aria-controls="links" aria-label="القائمة"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
   <div class="links" id="links"><a href="#work">أعمالي</a><a href="#about">من أنا</a><a href="#services">خدماتي</a><a href="#process">كيف أشتغل</a><a href="#contact">تواصل</a></div>
-  <span class="clock" dir="ltr"><i class="dot"></i><b>RUH</b><time id="clk" title="توقيت الرياض">00:00:00</time></span>
+  <span class="clock" dir="ltr"><i class="dot"></i><b>RUH</b><time id="clk" title="توقيت الرياض">00:00:00</time><span class="avail-nav" dir="rtl" aria-hidden="true"><i></i>متاح لمشاريع جديدة</span></span>
 </nav>
 <main>
 <header id="top">
@@ -920,12 +937,14 @@ option{background:#100d21}
     <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="hero">
       <span class="eyebrow" lang="en"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg> ALIZZ MANNI</span>
+      <span class="avail" role="status"><i aria-hidden="true"></i>متاح لمشاريع جديدة</span>
       <h1>أصمّم مواقع<br><em>تترك أثرًا.</em></h1>
       <p>أنا العز ماني. أبني مواقع عربية سريعة للجوال أولًا، وأصنع موشن جرافيك بالذكاء الاصطناعي.</p>
       <div class="actions">
         <button class="btn blue" data-order="مشروع جديد">ابدأ مشروعك <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
         <a class="btn" href="#work">شوف أعمالي <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-grid"/></svg></a>
       </div>
+      <div class="live-nums" role="list"><div role="listitem"><b class="odo" data-odo="3" aria-label="3">3</b><span>مشاريع منشورة</span></div><div role="listitem"><b class="odo" data-odo="17" aria-label="17">17</b><span>خدمة بسعر واضح</span></div><div role="listitem"><b class="odo" data-odo="100" data-suf="%" aria-label="100%">100%</b><span>عربي من اليمين</span></div></div>
     </div>
     <div class="terminal" aria-hidden="true" dir="ltr">
       <div class="window">
@@ -1593,6 +1612,14 @@ setInterval(()=>{if(!cd.closest('.run'))return;const t=Math.max(0,Math.floor((en
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.count,t0=performance.now();b.textContent='0';
 (function f(t){const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);}),{threshold:.6});
 els.forEach(el=>io.observe(el));})();
+
+
+// ---------- hero: odometer numbers roll in once ----------
+(()=>{const els=[...document.querySelectorAll('[data-odo]')];if(!els.length)return;
+els.forEach(el=>{const v=el.dataset.odo,suf=el.dataset.suf||'';el.innerHTML=[...v].map(()=>'<span class="col">'+'0123456789'.split('').map(d=>'<i>'+d+'</i>').join('')+'</span>').join('')+(suf?'<span class="suf">'+suf+'</span>':'');});
+const roll=()=>els.forEach((el,k)=>{const v=el.dataset.odo;[...el.querySelectorAll('.col')].forEach((c,i)=>{c.style.transitionDelay=(k*.18+i*.08)+'s';c.style.transform='translateY(-'+(+v[i])+'em)';});});
+if(reduce.matches){roll();return;}
+setTimeout(()=>requestAnimationFrame(roll),700);})();
 
 // ---------- order popup ----------
 (()=>{
