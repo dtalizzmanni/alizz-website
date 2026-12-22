@@ -1247,6 +1247,81 @@ caseBox.addEventListener('click',e=>{
 caseBox.addEventListener('close',()=>{ caseIO&&caseIO.disconnect(); caseIn.innerHTML=''; lift(null); caseFrom&&caseFrom.focus&&caseFrom.focus({preventScroll:true}); });
 
 
+const MOCK={
+  cafe:{bg:'#fff1e0',ink:'#3b2414',acc:'#d4622b',acc2:'#ffbf86',r:'999px',url:'qahwa-albait.sa',logo:'قهوة البيت',
+    h:'قهوة مختصة تبدأ فيها يومك',p:'محمّصة طازجة كل أسبوع، وتوصيل لباب البيت في الرياض.',b:'شوف المنيو',f:['تحميص محلي','توصيل خلال ساعة','اشتراك شهري']},
+  clinic:{bg:'#e4f8ef',ink:'#0f3d2c',acc:'#1f9d6a',acc2:'#8fe0b9',r:'18px',url:'tawazun-clinic.sa',logo:'عيادة توازن',
+    h:'خطة أكل تناسبك أنت، مو جدول منسوخ',p:'أخصائيين تغذية معتمدين، واستشارات حضورية وأونلاين.',b:'احجز استشارة',f:['تحليل مكونات الجسم','متابعة أسبوعية','خطط للسكري']},
+  store:{bg:'#2a1840',ink:'#fff4e6',acc:'#ffb534',acc2:'#b37bff',r:'6px',url:'oud-layali.store',logo:'عود ليالي',
+    h:'عطور تبقى معك طول اليوم',p:'دهن عود وبخور فاخر، وشحن مجاني فوق 300 ريال.',b:'تسوّق الآن',f:['شحن مجاني','تغليف هدايا','دفع عند الاستلام']},
+  coach:{bg:'#e9ecff',ink:'#191d4d',acc:'#ff5a3c',acc2:'#7c8cff',r:'14px',url:'coach-fahad.sa',logo:'كوتش فهد',
+    h:'درّب جسمك بخطة واضحة لمدة 12 أسبوع',p:'تمارين بالبيت أو النادي، مع متابعة يومية على الواتساب.',b:'ابدأ التحدي',f:['خطة تمارين','خطة أكل','قياس أسبوعي']}
+};
+const samples=[...document.querySelectorAll('.picker button')];
+function previewSample(key){
+  const sample=MOCK[key];
+  for(const prop of ['bg','ink','acc','acc2','r']) $('site').style.setProperty('--'+prop,sample[prop]);
+  for(const part of ['logo','url','h','p']) $('m-'+part).textContent=sample[part];
+  $('m-links').textContent={cafe:'الرئيسية　المنيو　الفروع',clinic:'الرئيسية　الخدمات　الحجز',store:'الرئيسية　العطور　السلة',coach:'الرئيسية　البرامج　التواصل'}[key];
+  $('m-btn').textContent=sample.b;
+  $('m-f').textContent=sample.f.join('　·　');
+  samples.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key));
+}
+samples.forEach(b=>b.onclick=()=>previewSample(b.dataset.k));
+previewSample('cafe');
+
+// Services
+const symbols=['page','person','pulse','calc','pen','film','refresh'];
+const colors=['#ae8bff','#ff73ba','#5ff4ff','#74a8ff','#ff9972','#ee79ff','#4eeacc'];
+const panels=$('panels');
+panels.innerHTML=CARDS.map((c,i)=>`<div class="panel${i>2?' extra':''}" role="listitem" style="--c:${colors[i]}" data-i="${i}">
+  <button type="button" class="ptab" aria-expanded="${i===0}" aria-controls="pb${i}">${icon(symbols[i])}<span>${c.t}</span><span class="preview-price">يبدأ من <b>${c.p}</b> ريال</span>${icon('plus')}</button>
+  <div class="pbody" id="pb${i}">
+    <div class="pcols">
+      <div class="ptext"><p>${c.d}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="pex" aria-hidden="true">${c.x}</div>
+    </div>
+    <div class="pfoot"><span class="price">يبدأ من <b>${c.p}</b> ريال${c.u?` <small>${c.u}</small>`:''} <span class="ptime">· التسليم ${c.tm}</span></span><button type="button" class="btn sm blue" data-order="${c.t}">اطلب ${c.t}</button></div>
+  </div>
+</div>`).join('');
+function togglePanel(panel,on){
+  panel.classList.toggle('open',on);
+  panel.querySelector('.ptab').setAttribute('aria-expanded',on);
+}
+togglePanel(panels.firstElementChild,true);
+panels.querySelectorAll('.ptab').forEach(button=>{
+  const panel=button.closest('.panel');
+  let preview=false;
+  button.onclick=()=>{
+    togglePanel(panel,preview || !panel.classList.contains('open'));
+    preview=false;
+  };
+  button.onpointerenter=e=>{
+    if(e.pointerType==='mouse' && matchMedia('(hover:hover) and (min-width:881px)').matches){
+      if(!panel.classList.contains('open')) button.timer=setTimeout(()=>{
+        preview=true;
+        togglePanel(panel,true);
+      },380);
+    }
+  };
+  button.onpointerdown=()=>clearTimeout(button.timer);
+  button.onpointerleave=()=>{clearTimeout(button.timer);preview=false};
+});
+document.querySelectorAll('.more-btn').forEach(button=>{
+  const label=button.textContent,grid=$(button.dataset.more);
+  button.setAttribute('aria-controls',grid.id);
+  button.onclick=()=>{
+    const expanded=grid.classList.toggle('all');
+    button.setAttribute('aria-expanded',expanded);
+    button.textContent=expanded?'أخفِ الباقي ↑':label;
+    if(expanded){
+      const first=grid.querySelector('.extra');
+      first.querySelector('button').focus({preventScroll:true});
+      first.scrollIntoView({block:'start',behavior:'instant'});
+    } else button.scrollIntoView({block:'nearest',behavior:'instant'});
+  };
+});
+
 // ---------- order popup ----------
 (()=>{
   const dlg=$('order'),sel=$('o-svc');
