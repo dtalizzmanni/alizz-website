@@ -29,7 +29,7 @@
 if (location.protocol !== 'file:') {
   const fonts = document.createElement('link');
   fonts.rel = 'stylesheet';
-  fonts.href = 'https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Baloo+Bhaijaan+2:wght@800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&family=Readex+Pro:wght@300;400;500&family=Handjet:wght@500;600&display=swap';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Baloo+Bhaijaan+2:wght@800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Handjet:wght@500;600&display=swap';
   document.head.append(fonts);
   const flag = document.createElement('link');
   flag.rel = 'stylesheet';
@@ -68,7 +68,7 @@ p,li{color:var(--dim)}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .flag{font-family:"Noto Color Emoji",sans-serif;font-style:normal}
 #liquid{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.5}
-p,li,input,textarea,select{font-family:"Readex Pro",var(--ar)}
+p,li,input,textarea,select,h1,h2,h3,h4{font-family:"Readex Pro",var(--ar)}
 .sec-head h2,.works-head h2,#about-title{background:linear-gradient(100deg,var(--fg) 40%,#fff 46%,var(--cyan) 50%,var(--fg) 55%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;background-position:100% 0;animation:shine 8s ease-in-out infinite;padding-block:.12em .3em;margin-block:-.12em -.3em}
 @keyframes shine{0%,60%{background-position:100% 0}100%{background-position:0 0}}
 .still :is(.sec-head h2,.works-head h2,#about-title){animation:none}
@@ -112,7 +112,7 @@ nav.glass{border-radius:24px;background:linear-gradient(110deg,#ffffff0a,#ffffff
 .eyebrow{gap:15px;font:700 13px var(--lat);letter-spacing:.23em;direction:ltr;justify-content:end;color:#e4deef}
 .eyebrow:after{content:"";height:1px;width:46px;background:linear-gradient(90deg,#ff4fa34d,var(--pink));box-shadow:0 0 10px #ff4fa380}
 .eyebrow .icon{color:var(--pink);fill:currentColor;stroke:none;width:19px;height:19px;filter:drop-shadow(0 0 8px #ff4fa3)}
-h1{font-size:clamp(52px,6.5vw,96px);font-weight:800;line-height:1.36;margin:16px 0 16px;white-space:nowrap}
+h1{font-size:clamp(52px,6.5vw,96px);font-weight:800;line-height:1.5;margin:16px 0 16px;white-space:nowrap}
 h1 em{display:block;font-style:normal;color:var(--pink);text-shadow:0 0 36px #ff268151}
 .hero p{font-size:clamp(17px,1.38vw,21px);max-width:25em;line-height:1.95;color:#c6c5d8;text-wrap:pretty}
 .actions{margin-top:34px;gap:14px;flex-wrap:wrap}
@@ -415,7 +415,7 @@ option{background:#100d21}
   .hero .eyebrow{justify-content:center}
   .eyebrow:after{width:30px}
   .hero .eyebrow:after{display:none}
-  .hero h1{font-size:clamp(45px,13.4vw,68px);line-height:1.31;margin:10px 0 12px}
+  .hero h1{font-size:clamp(45px,13.4vw,68px);line-height:1.45;margin:10px 0 12px}
   .hero p{font-size:15px;line-height:1.9;max-width:23em;margin:auto;text-wrap:balance}
   .actions{justify-content:center;margin-top:22px}
   .actions .btn{padding-inline:12px;font-size:14px;min-height:46px}
@@ -862,7 +862,7 @@ option{background:#100d21}
 .ab-text h2{font-size:clamp(34px,4.6vw,62px);line-height:1.25;margin:12px 0 16px;text-wrap:balance}
 .ab-x{color:var(--pink);text-shadow:0 0 22px #ff4fa3aa;font-family:var(--lat);font-weight:500}
 .ab-dev{background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ab-lead{font-size:17px;color:var(--dim);max-width:56ch;margin:0}
+.ab-lead{font-size:17px;color:var(--dim);max-width:56ch;margin:22px 0 0}
 .ab-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
 .ab-nums div{border-top:1px solid var(--line);padding-top:14px}
 .ab-nums b{display:block;font:700 clamp(34px,3.6vw,50px)/1 var(--lat);background:linear-gradient(180deg,#fff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
@@ -951,7 +951,7 @@ option{background:#100d21}
       <span class="eyebrow" lang="en"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg> ALIZZ MANNI</span>
       <span class="avail" role="status"><i aria-hidden="true"></i>متاح لمشاريع جديدة</span>
       <h1>أصمّم مواقع<br><em>تترك أثرًا.</em></h1>
-      <p>أنا العز منّي. أبني مواقع عربية سريعة للجوال أولًا، وأصنع موشن جرافيك بالذكاء الاصطناعي.</p>
+      <p>كل تفصيلة محسوبة، عشان يبقى موقعك في بال عميلك من أول زيارة.</p>
       <div class="actions">
         <button class="btn blue" data-order="مشروع جديد">ابدأ مشروعك <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
         <a class="btn" href="#work">شوف أعمالي <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-grid"/></svg></a>
