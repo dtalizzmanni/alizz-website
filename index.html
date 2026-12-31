@@ -896,8 +896,9 @@ option{background:#100d21}
 .odo .suf{color:var(--pink);margin-left:2px}
 @media(prefers-reduced-motion:reduce){.avail i,.avail-nav i{animation:none}.odo .col{transition:none}}
 </style>
+<link rel="stylesheet" href="additions/additions.css">
 </head>
-<body>
+<body class="aw1 fx1 fx2 fx3 fx4 fx5 fx7 fx8">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <path id="i-arrow" d="M19 5 5 19M5 6v13h13"/>
   <path id="i-out" d="M5 19 19 5M6 5h13v13"/>
@@ -1790,5 +1791,6 @@ copyButton($('copy'),$('mail'),()=>$('mail').textContent);
   els.forEach(el=>{seen.observe(el);el.addEventListener('pointerenter',()=>scramble(el))});
 }
 </script>
+<script src="additions/additions.bundle.js"></script>
 </body>
 </html>
